@@ -1,0 +1,7 @@
+name = "private-thesis-ai"
+main = "worker.js"
+compatibility_date = "2026-12-24"
+
+[vars]
+# 填中转站根地址或带 /v1 的地址，例如 https://api.example.com/v1
+API_BASE_URL = "https://YOUR-RELAY.example.com/v1"
