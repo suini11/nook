@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f8"><title>论文助手</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">✳</span><span>论文助手</span><button class="icon-btn mobile-only" id="closeSidebar" aria-label="关闭">×</button></div>
+    <button class="new-chat" id="newChat">＋ 新建对话</button>
+    <div class="side-label">最近对话</div><div id="chatList" class="chat-list"></div>
+    <div class="side-bottom">
+      <button class="side-action active" id="openSettings">⚙ API 设置</button>
+      <button class="side-action" id="openPrivacy">♧ 隐私与记忆</button>
+      <div class="side-note">聊天记录保存在当前设备</div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="icon-btn mobile-only" id="menuBtn">☰</button><div class="top-title" id="topTitle">新对话</div><div class="top-right"><span id="modelBadge" class="model-badge">尚未连接</span></div></header>
+    <section class="settings-panel hidden" id="settingsPanel">
+      <div class="panel-head"><div><h2>API 设置</h2><p>连接你的 OpenAI 兼容中转站</p></div><button class="icon-btn" id="closeSettings">×</button></div>
+      <label>安全后端地址<input id="workerUrl" placeholder="https://your-worker.your-subdomain.workers.dev"></label>
+      <label>访问密码<input id="accessPassword" type="password" autocomplete="off" placeholder="你部署 Worker 时设置的访问密码"></label>
+      <div class="hint">API Key 保存在 Cloudflare Worker 的 Secret 中，不填写在这里，也不要提交到 GitHub。</div>
+      <div class="row"><button class="primary" id="loadModels">连接并获取模型</button><button class="secondary" id="testConnection">测试连接</button></div>
+      <label>选择模型<select id="modelSelect"><option value="">先获取模型</option></select></label>
+      <div id="settingsStatus" class="status"></div>
+      <p class="small">中转站地址和密钥由 Worker 环境变量管理。修改中转站或 Key 后，需要在 Worker 端更新 Secret/变量。</p>
+    </section>
+    <section class="privacy-panel hidden" id="privacyPanel">
+      <div class="panel-head"><div><h2>隐私与记忆</h2><p>管理本设备保存的聊天内容</p></div><button class="icon-btn" id="closePrivacy">×</button></div>
+      <div class="memory-card"><b>当前对话记忆</b><p>AI 会收到当前对话的近期消息，以及下方保存的项目摘要。</p><textarea id="memoryText" rows="6" placeholder="例如：论文题目、导师要求、术语偏好、已经确定的修改原则……"></textarea><button class="primary" id="saveMemory">保存记忆</button></div>
+      <button class="danger" id="deleteAll">删除本设备全部聊天记录与记忆</button>
+      <p class="small">内容默认保存在浏览器本地，不会自动同步到云端。清除浏览器数据也会删除这些记录。发送消息或文件时，内容会传到你配置的中转站。</p>
+    </section>
+    <section class="conversation" id="conversation">
+      <div class="welcome" id="welcome"><div class="welcome-icon">✳</div><h1>今天想修改哪一部分？</h1><p>上传论文，或直接粘贴需要润色的段落。</p>
+        <div class="suggestions"><button data-prompt="请帮我润色下面的论文内容，保持原意、数据和专业术语不变，使用规范的本科毕业论文书面表达。">润色论文段落</button><button data-prompt="请检查下面内容的逻辑结构、论证衔接和表达问题，并给出具体修改建议。">检查逻辑与结构</button><button data-prompt="请逐句检查下面内容中的病句、重复表达和不规范用词，并提供修改前后对照。">逐句校对</button></div>
+      </div><div id="messages" class="messages"></div>
+    </section>
+    <div class="composer-wrap">
+      <div id="fileChip" class="file-chip hidden"></div>
+      <div class="composer">
+        <button class="attach-btn" id="attachBtn" title="上传 PDF 或 DOCX">＋</button><input type="file" id="fileInput" accept=".pdf,.docx" hidden>
+        <textarea id="promptInput" rows="1" placeholder="给论文助手发送消息……"></textarea>
+        <button class="send-btn" id="sendBtn" aria-label="发送">↑</button>
+      </div>
+      <div class="disclaimer">AI 生成内容请核对原始数据、文献与事实；不要上传含有个人敏感信息的文件。</div>
+    </div>
+  </main>
+</div>
+<script src="./app.js"></script>
+</body></html>
